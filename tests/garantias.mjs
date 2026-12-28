@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import pg from "pg";
-import { chromium } from "playwright";
+import { chromium } from "playwright-core";
 
 const BASE = "http://localhost:3000";
 const { hostname } = new URL(process.env.DATABASE_URL);
@@ -22,7 +22,7 @@ for (const [orden, estado] of [["2612-1", "Listo"], ["2612-2", "Listo"], ["2612-
 }
 
 mkdirSync("capturas", { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: "chrome" });
 
 async function login(username) {
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();

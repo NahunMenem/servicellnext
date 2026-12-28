@@ -45,8 +45,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm install --no-save playwright@1.57.0
-      - run: npm run build & npx playwright install --with-deps chromium-headless-shell && wait %1
+      - run: npm install --no-save playwright-core@1.57.0
+      - run: npm run build
       - run: |
           npm start > servidor.log 2>&1 &
           timeout 30 sh -c 'until curl -sf localhost:3000/login > /dev/null; do sleep 1; done'
