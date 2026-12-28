@@ -22,3 +22,38 @@ jobs:
           # Valores de relleno: la compilacion no se conecta a la base real.
           DATABASE_URL: postgresql://build:build@localhost:5432/build
           SESSION_SECRET: solo-para-compilar
+
+  garantias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: prueba
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    env:
+      # Base vacia que existe solo durante la prueba.
+      DATABASE_URL: postgresql://postgres:prueba@localhost:5432/postgres
+      SESSION_SECRET: solo-para-probar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save playwright-core@1.57.0
+      - run: npm run build
+      - run: |
+          npm start > servidor.log 2>&1 &
+          timeout 30 sh -c 'until curl -sf localhost:3000/login > /dev/null; do sleep 1; done'
+          node tests/garantias.mjs || { cat servidor.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas
+          path: capturas
+          retention-days: 3

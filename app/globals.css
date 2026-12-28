@@ -1109,6 +1109,25 @@ details summary {
   margin-bottom: 6px;
 }
 
+.warranty-status {
+  margin: 6px 0 12px;
+  padding: 6px;
+  border: 2px solid #b91c1c;
+  color: #b91c1c;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.warranty-status.valid {
+  border-color: #15803d;
+  color: #15803d;
+}
+
+.warranty-qr svg {
+  width: 45mm;
+  height: 45mm;
+}
+
 .receipt-separator {
   border-top: 1px dashed #000;
   margin: 8px 0;
