@@ -98,7 +98,7 @@ export default async function GarantiaPage({ params }: { params: Promise<{ codig
 
         <div className="receipt-center">
           <div>Plan {GARANTIA_PLANS[garantia.plan].nombre}</div>
-          <div className={status.vigente ? "warranty-status valid" : "warranty-status"}>{status.texto}</div>
+          <div className={status.vigente ? "warranty-status valid no-print" : "warranty-status no-print"}>{status.texto}</div>
         </div>
 
         <div className="receipt-data">
@@ -129,7 +129,7 @@ export default async function GarantiaPage({ params }: { params: Promise<{ codig
           {garantia.vence_beneficio ? (
             <p>
               Precio de cliente: si la pantalla se rompe de nuevo, la cambiamos una sola vez en este mismo equipo a un
-              precio reducido, segun lo que cueste el modulo ese dia. No es gratis. Si hay humedad, placa danada o marco
+              precio reducido, segun lo que cueste el modulo ese dia. No es gratis. Si hay humedad, placa dañada o marco
               doblado, eso se cotiza aparte.
             </p>
           ) : null}

@@ -84,7 +84,7 @@ function buildSalesScript(equipo: string, precio: number, precioCliente: number,
     },
     {
       titulo: "Si pregunta que no cubre",
-      texto: "Si se mojo, se dano la placa o se doblo el marco, eso se revisa y se cotiza aparte. Vale una vez y para este mismo equipo."
+      texto: "Si se mojo, se dañó la placa o se doblo el marco, eso se revisa y se cotiza aparte. Vale una vez y para este mismo equipo."
     }
   ];
 
@@ -390,7 +390,7 @@ export function RepairPlanSimulator() {
         <ul style={{ margin: 0, paddingLeft: 20 }}>
           <li>Que el comprobante diga VIGENTE y que el precio de cliente no figure como usado.</li>
           <li>Que sea el mismo equipo y la primera vez que usa el beneficio.</li>
-          <li>Que solo sea la pantalla. Si hay humedad, placa danada o marco doblado, se cotiza aparte.</li>
+          <li>Que solo sea la pantalla. Si hay humedad, placa dañada o marco doblado, se cotiza aparte.</li>
           <li>Si fallo el modulo o la colocacion y el cliente no lo rompio, es garantia: no se le cobra.</li>
         </ul>
       </section>
