@@ -26,7 +26,7 @@ type CartLine = {
 const SERVICELL_WHATSAPP_NUMBER = "5493804717316";
 const PICKUP_BRANCH = {
   name: "Servicell La Rioja",
-  hours: "Lunes a sábado de 9 a 13 y de 18 a 22",
+  hours: "Horario: de 9 a 13 y de 18 a 22",
   mapsUrl: "https://maps.app.goo.gl/5jaxo58WuGtaQr566"
 };
 const PICKUP_OPTION = `Retiro en ${PICKUP_BRANCH.name}`;

@@ -7,11 +7,19 @@ export const DEFAULT_PLAN_SETTINGS = {
 export const BENEFIT_MONTHS = 3;
 export const LABOR_WARRANTY_DAYS = 30;
 
-// Sobre los primeros 40.000 de costo se usa el multiplicador completo (2.5 es el mismo de Cotizar).
-// Lo que pasa de ahi lleva uno menor para no quedar fuera de precio en modulos caros.
-const TIER_LIMIT = 40000;
-const PROTEGIDO_RATES = { base: 2.5, excedente: 1.9 };
-const ESENCIAL_RATES = { base: 1.8, excedente: 1.5 };
+// Cada tramo multiplica solo la parte del costo (modulo + tecnico) que cae dentro de el.
+// El primero de Protegido es el mismo 2.5 de Cotizar; el del medio es menor para no quedar fuera de precio.
+type RateTier = { hasta: number; factor: number };
+
+const PROTEGIDO_TIERS: RateTier[] = [
+  { hasta: 25000, factor: 2.5 },
+  { hasta: 70000, factor: 1.6 },
+  { hasta: Infinity, factor: 2.1 }
+];
+const ESENCIAL_TIERS: RateTier[] = [
+  { hasta: 40000, factor: 1.8 },
+  { hasta: Infinity, factor: 1.5 }
+];
 // Precio minimo de cada plan para los modulos baratos.
 const PROTEGIDO_MIN_PRICE = 60000;
 const ESENCIAL_MIN_PRICE = 40000;
@@ -32,8 +40,16 @@ function roundUp(value: number) {
   return Math.ceil(value / ROUNDING_STEP) * ROUNDING_STEP;
 }
 
-function applyRates(costo: number, rates: { base: number; excedente: number }) {
-  return Math.min(costo, TIER_LIMIT) * rates.base + Math.max(0, costo - TIER_LIMIT) * rates.excedente;
+function applyTiers(costo: number, tiers: RateTier[]) {
+  let desde = 0;
+  let total = 0;
+
+  for (const { hasta, factor } of tiers) {
+    total += Math.max(0, Math.min(costo, hasta) - desde) * factor;
+    desde = hasta;
+  }
+
+  return total;
 }
 
 function buildQuote(precio: number, modulo: number, tecnico: number): PlanQuote {
@@ -44,11 +60,11 @@ export function quotePlan(plan: PlanId, modulo: number, settings: PlanSettings):
   const costo = modulo + settings.tecnico;
 
   if (plan === "protegido") {
-    const precio = Math.max(PROTEGIDO_MIN_PRICE, roundUp(applyRates(costo, PROTEGIDO_RATES)));
+    const precio = Math.max(PROTEGIDO_MIN_PRICE, roundUp(applyTiers(costo, PROTEGIDO_TIERS)));
     return buildQuote(precio, modulo, settings.tecnico);
   }
 
-  const precio = Math.max(ESENCIAL_MIN_PRICE, roundUp(applyRates(costo, ESENCIAL_RATES)));
+  const precio = Math.max(ESENCIAL_MIN_PRICE, roundUp(applyTiers(costo, ESENCIAL_TIERS)));
   return buildQuote(precio, modulo, settings.tecnico);
 }
 
