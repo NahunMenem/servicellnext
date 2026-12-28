@@ -52,14 +52,10 @@ export type SupplierCategory = {
 export type SupplierProduct = {
   id: number;
   name: string;
-  slug: string;
-  sku: string;
-  permalink: string;
   category: string;
   categoryId: number | null;
   image: string;
   description: string;
-  wholesalePrice: number;
   publicPrice: number;
   isInStock: boolean;
   stockText: string;
