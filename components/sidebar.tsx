@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   AlertTriangle,
   BadgeDollarSign,
+  BadgePercent,
   BarChart3,
   Calculator,
   CreditCard,
@@ -40,6 +41,7 @@ const links = [
   { href: "/productos_mas_vendidos", label: "Top productos", Icon: Star },
   { href: "/productos_por_agotarse", label: "Por agotarse", Icon: AlertTriangle },
   { href: "/cotizar", label: "Cotizar", Icon: BadgeDollarSign },
+  { href: "/simulador_planes", label: "Simulador de planes", Icon: BadgePercent },
   { href: "/sistemas_mensuales", label: "Sistemas mensuales", Icon: Server },
   { href: "/asignacion_manual", label: "Asignacion manual", Icon: Stethoscope }
 ];
