@@ -146,6 +146,13 @@ button {
 .nav {
   display: grid;
   gap: 0.45rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(10, 230, 199, 0.45) transparent;
 }
 
 .nav a,
