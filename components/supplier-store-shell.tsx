@@ -24,6 +24,12 @@ type CartLine = {
 };
 
 const SERVICELL_WHATSAPP_NUMBER = "5493804717316";
+const PICKUP_BRANCH = {
+  name: "Servicell La Rioja",
+  hours: "Lunes a sábado de 9 a 13 y de 18 a 22",
+  mapsUrl: "https://maps.app.goo.gl/5jaxo58WuGtaQr566"
+};
+const PICKUP_OPTION = `Retiro en ${PICKUP_BRANCH.name}`;
 
 function clampQuantity(value: number, maxQuantity: number | null) {
   const max = maxQuantity && maxQuantity > 0 ? maxQuantity : 99;
@@ -62,7 +68,7 @@ export function SupplierStoreShell({ initialCatalog }: { initialCatalog: Supplie
   const [loading, setLoading] = useState(false);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [customerName, setCustomerName] = useState("");
-  const [delivery, setDelivery] = useState("Retiro por local");
+  const [delivery, setDelivery] = useState(PICKUP_OPTION);
   const [previewProduct, setPreviewProduct] = useState<SupplierProduct | null>(null);
 
   useEffect(() => {
@@ -171,7 +177,7 @@ export function SupplierStoreShell({ initialCatalog }: { initialCatalog: Supplie
           <span className="store-eyebrow">Catalogo Servicell</span>
           <h1>Tienda mayorista Servicell.</h1>
           <p>
-            Elegi productos disponibles, armamos el pedido y coordinamos retiro por local o envio a domicilio.
+            Elegi productos disponibles, armamos el pedido y lo retiras en nuestra sucursal de La Rioja o coordinamos el envio a domicilio.
           </p>
           <div className="store-hero-metrics">
             <span>
@@ -186,6 +192,12 @@ export function SupplierStoreShell({ initialCatalog }: { initialCatalog: Supplie
               <PackageCheck size={18} />
               Stock del proveedor
             </span>
+          </div>
+          <div className="store-minimum-note">
+            <span aria-hidden="true">📍</span> {PICKUP_OPTION}: {PICKUP_BRANCH.hours}.{" "}
+            <a href={PICKUP_BRANCH.mapsUrl} rel="noopener noreferrer" target="_blank">
+              <u>Ver mapa</u>
+            </a>
           </div>
           <div className="store-minimum-note">
             Precio promo disponible en pedidos desde 3 productos combinados.
@@ -270,7 +282,7 @@ export function SupplierStoreShell({ initialCatalog }: { initialCatalog: Supplie
                       </div>
                     </div>
                     <div className="store-pickup-note">
-                      <span aria-hidden="true">📍</span> Retira en Servicell
+                      <span aria-hidden="true">📍</span> Retira en {PICKUP_BRANCH.name}
                     </div>
                     <div className="store-product-actions">
                       <button
@@ -385,10 +397,19 @@ export function SupplierStoreShell({ initialCatalog }: { initialCatalog: Supplie
           <label className="field">
             <span>Entrega</span>
             <select onChange={(event) => setDelivery(event.target.value)} value={delivery}>
-              <option>Retiro por local</option>
+              <option>{PICKUP_OPTION}</option>
               <option>Envio a domicilio</option>
             </select>
           </label>
+
+          {delivery === PICKUP_OPTION ? (
+            <p className="store-cart-note">
+              {PICKUP_BRANCH.hours}.{" "}
+              <a href={PICKUP_BRANCH.mapsUrl} rel="noopener noreferrer" target="_blank">
+                <u>Ver ubicacion en Google Maps</u>
+              </a>
+            </p>
+          ) : null}
 
           <a className={`button store-checkout ${cart.length ? "" : "is-disabled"}`} href={whatsappUrl}>
             <Check size={18} />
