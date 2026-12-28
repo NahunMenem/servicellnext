@@ -26,7 +26,7 @@ type CartLine = {
 const SERVICELL_WHATSAPP_NUMBER = "5493804717316";
 const PICKUP_BRANCH = {
   name: "Servicell La Rioja",
-  hours: "Horario: de 9 a 13 y de 18 a 22",
+  hours: "de 9 a 13 y de 18 a 22",
   mapsUrl: "https://maps.app.goo.gl/5jaxo58WuGtaQr566"
 };
 const PICKUP_OPTION = `Retiro en ${PICKUP_BRANCH.name}`;
@@ -404,7 +404,7 @@ export function SupplierStoreShell({ initialCatalog }: { initialCatalog: Supplie
 
           {delivery === PICKUP_OPTION ? (
             <p className="store-cart-note">
-              {PICKUP_BRANCH.hours}.{" "}
+              Horario: {PICKUP_BRANCH.hours}.{" "}
               <a href={PICKUP_BRANCH.mapsUrl} rel="noopener noreferrer" target="_blank">
                 <u>Ver ubicacion en Google Maps</u>
               </a>
